@@ -4,7 +4,6 @@ import io.microsphere.annotation.Nonnull;
 import io.microsphere.annotation.Nullable;
 import io.microsphere.lang.Prioritized;
 
-import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
@@ -98,7 +97,7 @@ public interface ServiceMessageSource extends Prioritized {
     /**
      * Gets the supported {@link Locale locales}
      *
-     * @return Non-null {@link List}, simplified Chinese and English by default
+     * @return non-null {@link Set} of supported locales, the default locale and English by default
      */
     @Nonnull
     default Set<Locale> getSupportedLocales() {

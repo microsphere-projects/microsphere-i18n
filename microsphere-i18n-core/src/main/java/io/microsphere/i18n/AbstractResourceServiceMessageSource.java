@@ -37,7 +37,7 @@ public abstract class AbstractResourceServiceMessageSource extends AbstractServi
         ResourceServiceMessageSource {
 
     /**
-     * The default prefix of of message resource name
+     * The default prefix of message resource name
      */
     public static final String DEFAULT_RESOURCE_NAME_PREFIX = "i18n_messages_";
 
@@ -117,7 +117,7 @@ public abstract class AbstractResourceServiceMessageSource extends AbstractServi
         }
         // Exchange the field
         this.localizedResourceMessages = localizedResourceMessages;
-        logger.trace("The initialization[Source '{}'] is completed , localizedResourceMessages : {}", source, localizedResourceMessages);
+        logger.trace("The initialization[Source '{}'] is completed, localizedResourceMessages : {}", source, localizedResourceMessages);
     }
 
     protected final void clearAllMessages() {
@@ -252,7 +252,7 @@ public abstract class AbstractResourceServiceMessageSource extends AbstractServi
     }
 
     /**
-     * Get the resources around {@link #getSupportedLocales() supported locales}.
+     * Get the resources for the {@link #getSupportedLocales() supported locales}.
      *
      * @return non-null
      * @see #getSupportedLocales()

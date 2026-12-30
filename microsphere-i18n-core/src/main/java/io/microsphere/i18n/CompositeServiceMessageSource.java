@@ -22,7 +22,7 @@ import static java.util.Collections.unmodifiableList;
 import static java.util.Collections.unmodifiableSet;
 
 /**
- * The Composite {@link ServiceMessageSource} class, No thread safe.
+ * The Composite {@link ServiceMessageSource} class, not thread-safe.
  * Delegates to a list of child {@link ServiceMessageSource} instances.
  *
  * <h3>Example Usage</h3>
@@ -130,7 +130,7 @@ public class CompositeServiceMessageSource implements ReloadableResourceServiceM
      *   // returns [Simplified Chinese, English] by default
      * }</pre>
      *
-     * @return default supported locales set (Chinese and English)
+     * @return default supported locales set (the default locale and English)
      */
     public Set<Locale> getDefaultSupportedLocales() {
         return ReloadableResourceServiceMessageSource.super.getSupportedLocales();
@@ -139,7 +139,7 @@ public class CompositeServiceMessageSource implements ReloadableResourceServiceM
     /**
      * Gets the source identifier of this composite message source.
      *
-     * @return The source from the first child {@link ServiceMessageSource} or default
+     * @return the default source identifier, {@link ServiceMessageSource#COMMON_SOURCE}
      */
     @Override
     public String getSource() {
@@ -243,7 +243,7 @@ public class CompositeServiceMessageSource implements ReloadableResourceServiceM
 
     @Override
     public String toString() {
-        return this.getClass().getSimpleName() + " - serviceMessageSources = " + serviceMessageSources + '}';
+        return this.getClass().getSimpleName() + " - serviceMessageSources = " + serviceMessageSources;
     }
 
     private ServiceMessageSource getFirstServiceMessageSource() {

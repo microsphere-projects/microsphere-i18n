@@ -40,7 +40,7 @@ import static org.springframework.context.i18n.LocaleContextHolder.getLocaleCont
 public abstract class LocaleUtils {
 
     /**
-     * Get the {@link Locale} from Thread-Locale scoped {@link LocaleContext}
+     * Get the {@link Locale} from the thread-scoped {@link LocaleContext}
      *
      * @return <code>null</code> if can't be found
      */

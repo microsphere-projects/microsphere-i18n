@@ -44,12 +44,12 @@ import org.springframework.context.event.EventListener;
 import org.springframework.core.env.ConfigurableEnvironment;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.spring.cloud.client.discovery.constants.DiscoveryClientConstants.COMMONS_CLIENT_AUTO_CONFIGURATION_CLASS_NAME;
 import static java.util.Locale.ENGLISH;
 import static java.util.Locale.getDefault;
+import static java.util.stream.Collectors.toList;
 
 /**
  * The Auto-Configuration Class for I18n Server that discovers services via {@link DiscoveryClient}
@@ -113,7 +113,7 @@ public class I18nServerAutoConfiguration {
         List<String> services = discoveryClient.getServices();
         List<ServiceMessageSource> serviceMessageSources = services.stream()
                 .map(this::buildServiceMessageSource)
-                .collect(Collectors.toList());
+                .collect(toList());
         lazyCompositeServiceMessageSource.setServiceMessageSources(serviceMessageSources);
     }
 

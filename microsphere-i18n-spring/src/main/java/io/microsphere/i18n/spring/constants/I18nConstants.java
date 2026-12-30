@@ -71,7 +71,7 @@ public interface I18nConstants {
     String SUPPORTED_LOCALES_PROPERTY_NAME = PROPERTY_NAME_PREFIX + "supported-locales";
 
     /**
-     * The Primary {@link ServiceMessageSource} Bean Bean
+     * The primary {@link ServiceMessageSource} Bean
      */
     String SERVICE_MESSAGE_SOURCE_BEAN_NAME = "serviceMessageSource";
 }

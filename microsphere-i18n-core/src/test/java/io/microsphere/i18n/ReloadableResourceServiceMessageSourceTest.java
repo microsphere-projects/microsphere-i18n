@@ -20,7 +20,6 @@ package io.microsphere.i18n;
 import org.junit.jupiter.api.Test;
 
 import static io.microsphere.collection.SetUtils.ofSet;
-import static io.microsphere.collection.Sets.ofSet;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

@@ -17,24 +17,25 @@
 package io.microsphere.i18n.spring.boot.actuate.autoconfigure;
 
 import io.microsphere.i18n.spring.beans.factory.ServiceMessageSourceFactoryBean;
-import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.boot.builder.SpringApplicationBuilder;
 import org.springframework.context.annotation.Bean;
+
+import static org.springframework.boot.WebApplicationType.SERVLET;
 
 /**
  * {@link I18nEndpointAutoConfiguration} Bootstrap
  *
  * @author li.qi
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @since I18nEndpointAutoConfiguration
+ * @since 1.0.0
  */
 @EnableAutoConfiguration
 public class I18nEndpointAutoConfigurationBootstrap {
 
     public static void main(String[] args) {
         new SpringApplicationBuilder(I18nEndpointAutoConfigurationBootstrap.class)
-                .web(WebApplicationType.SERVLET)
+                .web(SERVLET)
                 .properties("test.i18n_messages_en.properties=test.a = test-a-2024")
                 .run(args);
     }
