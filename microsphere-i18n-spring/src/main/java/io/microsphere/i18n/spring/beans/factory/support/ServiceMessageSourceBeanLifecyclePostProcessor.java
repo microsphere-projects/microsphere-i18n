@@ -64,7 +64,7 @@ public class ServiceMessageSourceBeanLifecyclePostProcessor implements MergedBea
         }
         String initMethodName = beanDefinition.getInitMethodName();
         if (isBlank(initMethodName)) {
-            // If The BeanDefinition does not declare the initialization method,
+            // If the BeanDefinition does not declare the initialization method,
             // ServiceMessageSource#init() method should be a candidate.
             beanDefinition.setInitMethodName("init");
         }
@@ -83,7 +83,7 @@ public class ServiceMessageSourceBeanLifecyclePostProcessor implements MergedBea
             return;
         }
         if (isBlank(destroyMethodName)) {
-            // If The BeanDefinition does not declare the destroy method,
+            // If the BeanDefinition does not declare the destroy method,
             // ServiceMessageSource#destroy() method should be a candidate.
             beanDefinition.setDestroyMethodName("destroy");
         }

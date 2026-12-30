@@ -55,7 +55,7 @@ public abstract class I18nBeanUtils {
      * Get the {@link MessageSource} bean from the specified {@link BeanFactory}.
      *
      * @param beanFactory the specified {@link BeanFactory}
-     * @return <code>null</code> if bean was not found
+     * @return the {@link MessageSource} bean, never {@code null}
      * @see AbstractApplicationContext#MESSAGE_SOURCE_BEAN_NAME
      * @see AbstractApplicationContext#initMessageSource()
      * @see #getMessageSourceAdapter(BeanFactory)

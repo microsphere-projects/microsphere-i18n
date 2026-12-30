@@ -61,8 +61,8 @@ public @interface EnableI18n {
 
     /**
      * Declares the sources of the {@link ServiceMessageSource} to register the {@link ServiceMessageSourceFactoryBean}
-     * Spring Beans whose names are composed by their source content appending "ServiceMessageSource", the default value
-     * is {@value ServiceMessageSource#COMMON_SOURCE "common"} indicates that the named "commonServiceMessageSource"
+     * Spring Beans whose names are composed of their source content and the "ServiceMessageSource" suffix, the default value
+     * is {@value ServiceMessageSource#COMMON_SOURCE} (i.e. "common"), which indicates that the named "commonServiceMessageSource"
      * Spring Bean will be registered.
      * <p>
      * Besides the attribute value, the sources will be extended from the Spring property whose name is
@@ -71,7 +71,7 @@ public @interface EnableI18n {
      * Finally, all sourced {@link ServiceMessageSource} Spring Beans as the members will be composited into
      * a Primary Spring Bean named {@link I18nConstants#SERVICE_MESSAGE_SOURCE_BEAN_NAME "serviceMessageSource"}.
      *
-     * @return {@link ServiceMessageSource#COMMON_SOURCE "common"} as the default
+     * @return {@value ServiceMessageSource#COMMON_SOURCE} as the default
      * @see I18nConstants#SOURCES_PROPERTY_NAME
      * @see I18nConstants#SERVICE_MESSAGE_SOURCE_BEAN_NAME
      */

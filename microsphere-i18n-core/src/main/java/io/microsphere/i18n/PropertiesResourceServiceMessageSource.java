@@ -54,7 +54,7 @@ public abstract class PropertiesResourceServiceMessageSource extends AbstractRes
                 messages.putAll((Map) properties);
             }
         } catch (IOException e) {
-            throw new RuntimeException(format("Source '{}' Messages Properties Resource[name : {}] loading is failed", this.source, resource), e);
+            throw new RuntimeException(format("Source '{}' failed to load Messages Properties Resource[name : '{}']", this.source, resource), e);
         }
         return messages == null ? emptyMap() : unmodifiableMap(messages);
     }

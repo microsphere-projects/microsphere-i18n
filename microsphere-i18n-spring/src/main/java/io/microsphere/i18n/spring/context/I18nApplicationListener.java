@@ -20,7 +20,6 @@ import io.microsphere.i18n.ServiceMessageSource;
 import io.microsphere.i18n.spring.annotation.EnableI18n;
 import io.microsphere.spring.config.env.event.PropertySourcesChangedEvent;
 import org.springframework.context.ApplicationContext;
-import org.springframework.context.ApplicationListener;
 import org.springframework.context.event.ContextClosedEvent;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
@@ -35,7 +34,7 @@ import static io.microsphere.i18n.util.I18nUtils.destroyServiceMessageSource;
 import static io.microsphere.i18n.util.I18nUtils.setServiceMessageSource;
 
 /**
- * Internationalization {@link ApplicationListener} that initializes the global
+ * Internationalization event listener that initializes the global
  * {@link ServiceMessageSource} on context refresh and destroys it on context close.
  *
  * <h3>Example Usage</h3>

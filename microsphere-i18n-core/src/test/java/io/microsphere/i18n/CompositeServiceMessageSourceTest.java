@@ -29,7 +29,6 @@ import java.util.Set;
 import java.util.function.Supplier;
 
 import static io.microsphere.collection.ListUtils.ofList;
-import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.collection.Sets.ofSet;
 import static io.microsphere.i18n.AbstractI18nTest.TEST_SOURCE;
 import static io.microsphere.i18n.EmptyServiceMessageSource.INSTANCE;
@@ -194,8 +193,8 @@ class CompositeServiceMessageSourceTest {
         assertNull(this.emptyCompositeServiceMessageSource.getMessage(code, args));
     }
 
-    void assertSupportedLocales(Supplier<Collection<Locale>> localsSupplier) {
-        Collection<Locale> supportedLocales = localsSupplier.get();
+    void assertSupportedLocales(Supplier<Collection<Locale>> localesSupplier) {
+        Collection<Locale> supportedLocales = localesSupplier.get();
         assertEquals(this.locales.size(), supportedLocales.size());
         assertTrue(this.locales.containsAll(supportedLocales));
         assertTrue(supportedLocales.containsAll(this.locales));
