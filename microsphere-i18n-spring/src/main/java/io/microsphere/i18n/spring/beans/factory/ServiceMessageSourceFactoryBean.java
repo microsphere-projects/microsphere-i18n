@@ -20,7 +20,6 @@ import org.springframework.context.EnvironmentAware;
 import org.springframework.core.Ordered;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.Environment;
-import org.springframework.util.StringUtils;
 
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
@@ -207,12 +206,12 @@ public final class ServiceMessageSourceFactoryBean extends CompositeServiceMessa
         if (!hasText(localeValue)) {
             locale = getDefaultLocale();
             if (logger.isTraceEnabled()) {
-                logger.trace("Default Locale configuration property [name : '{}'] not found, use default value: '{}'", propertyName, locale);
+                logger.trace("Default Locale configuration property [name : '{}'] not found, using default value: '{}'", propertyName, locale);
             }
         } else {
             locale = parseLocale(localeValue);
             if (logger.isTraceEnabled()) {
-                logger.trace("Default Locale : '{}' parsed by configuration properties [name : '{}']", propertyName, locale);
+                logger.trace("Default Locale : '{}' parsed by configuration properties [name : '{}']", locale, propertyName);
             }
         }
         return locale;
@@ -225,11 +224,11 @@ public final class ServiceMessageSourceFactoryBean extends CompositeServiceMessa
         if (locales.isEmpty()) {
             supportedLocales = getSupportedLocales();
             if (logger.isTraceEnabled()) {
-                logger.trace("Support Locale set configuration property [name : '{}'] not found, use default value: {}", propertyName, supportedLocales);
+                logger.trace("Supported Locale set configuration property [name : '{}'] not found, using default value: {}", propertyName, supportedLocales);
             }
         } else {
             supportedLocales = locales.stream()
-                    .map(StringUtils::parseLocale)
+                    .map(locale -> parseLocale(locale))
                     .collect(toSet());
             if (logger.isTraceEnabled()) {
                 logger.trace("The set of supported Locales parsed by configuration property [name : '{}']: {}", propertyName, supportedLocales);

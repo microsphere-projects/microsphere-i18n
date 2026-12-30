@@ -45,7 +45,7 @@ public abstract class MessageUtils {
      */
     public static final String MESSAGE_PATTERN_SUFFIX = RIGHT_CURLY_BRACE;
 
-    /*
+    /**
      * Message Source separator
      */
     public static final String SOURCE_SEPARATOR = DOT;
@@ -102,7 +102,7 @@ public abstract class MessageUtils {
 
         if (messageCode == null) {
             if (logger.isTraceEnabled()) {
-                logger.trace("Message code not found in messagePattern'{}", messagePattern);
+                logger.trace("Message code not found in messagePattern: '{}'", messagePattern);
             }
             return messagePattern;
         }
@@ -111,7 +111,7 @@ public abstract class MessageUtils {
         String localizedMessage = serviceMessageSource.getMessage(messageCode, locale, args);
         if (isNotBlank(localizedMessage)) {
             if (logger.isTraceEnabled()) {
-                logger.trace("Message Pattern ['{}'] corresponds to Locale ['{}'] with MessageSage:'{}'", messagePattern, locale, localizedMessage);
+                logger.trace("Message Pattern ['{}'] corresponds to Locale ['{}'] with Message: '{}'", messagePattern, locale, localizedMessage);
             }
         } else {
             int afterDotIndex = messageCode.indexOf(SOURCE_SEPARATOR) + 1;
@@ -121,7 +121,7 @@ public abstract class MessageUtils {
                 localizedMessage = messagePattern;
             }
             if (logger.isTraceEnabled()) {
-                logger.trace("No Message['{}'] found for Message Pattern ['{}'], returned: {}", messagePattern, locale, localizedMessage);
+                logger.trace("No Message['{}'] found for Message Pattern ['{}'], returned: {}", messageCode, messagePattern, localizedMessage);
             }
         }
 

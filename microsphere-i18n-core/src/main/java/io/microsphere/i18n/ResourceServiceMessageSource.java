@@ -3,7 +3,6 @@ package io.microsphere.i18n;
 import io.microsphere.annotation.Nonnull;
 
 import java.nio.charset.Charset;
-import java.util.Locale;
 import java.util.Set;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -48,9 +47,9 @@ public interface ResourceServiceMessageSource extends ServiceMessageSource {
     }
 
     /**
-     * Gets all initialized {@link Locale} resources
+     * Gets all initialized resources.
      *
-     * @return all initialized {@link Locale} resources
+     * @return all initialized resources
      */
     @Nonnull
     Set<String> getInitializedResources();

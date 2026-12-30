@@ -189,7 +189,7 @@ public class I18nEndpoint {
 
     /**
      * Get the list of messages by the specified code and {@link Locale locale}.
-     * For a instance for {@link Locale#SIMPLIFIED_CHINESE simplified Chinese}:
+     * For an instance of {@link Locale#SIMPLIFIED_CHINESE simplified Chinese}:
      * <pre>{@code
      * [
      * {
@@ -262,7 +262,7 @@ public class I18nEndpoint {
      * @param code    the message code
      * @param message the content of message
      * @return non-null
-     * @throws IOException
+     * @throws IOException if loading the properties fails
      */
     @Nonnull
     @WriteOperation
