@@ -30,7 +30,7 @@ import static org.springframework.context.i18n.LocaleContextHolder.resetLocaleCo
 /**
  * Abstract Spring Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class AbstractSpringTest {

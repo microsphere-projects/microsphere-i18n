@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.i18n.spring;
 
 import io.microsphere.annotation.Nonnull;
@@ -47,7 +63,7 @@ import static org.springframework.util.StringUtils.hasText;
  *   String propertyName = source.getPropertyName(Locale.ENGLISH);
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class PropertySourcesServiceMessageSource extends PropertiesResourceServiceMessageSource implements
@@ -116,9 +132,7 @@ public class PropertySourcesServiceMessageSource extends PropertiesResourceServi
      * @return the property name
      */
     public String getPropertyName(Locale locale) {
-        String resource = getResource(locale);
-        String propertyName = getPropertyName(resource);
-        return propertyName;
+        return getPropertyName(getResource(locale));
     }
 
     /**
@@ -128,8 +142,7 @@ public class PropertySourcesServiceMessageSource extends PropertiesResourceServi
      * @return the property name
      */
     public String getPropertyName(String resource) {
-        String propertyName = resource;
-        return propertyName;
+        return resource;
     }
 
     @Override
@@ -138,7 +151,7 @@ public class PropertySourcesServiceMessageSource extends PropertiesResourceServi
     }
 
     /**
-     * Find all {@link PropertySourcesServiceMessageSource} beans from the specified {@link BeanFactory}
+     * Finds all {@link PropertySourcesServiceMessageSource} beans from the specified {@link BeanFactory}
      *
      * @param beanFactory {@link ListableBeanFactory}
      * @return non-null
@@ -153,7 +166,7 @@ public class PropertySourcesServiceMessageSource extends PropertiesResourceServi
     }
 
     /**
-     * Find all {@link PropertySourcesServiceMessageSource} beans from the specified {@link ServiceMessageSource ServiceMessageSources}
+     * Finds all {@link PropertySourcesServiceMessageSource} beans from the specified {@link ServiceMessageSource ServiceMessageSources}
      * filtered by the specified {@link Predicate predicates}
      *
      * @param serviceMessageSources {@link ServiceMessageSource ServiceMessageSources}
@@ -175,7 +188,7 @@ public class PropertySourcesServiceMessageSource extends PropertiesResourceServi
     }
 
     /**
-     * Reload all {@link PropertySourcesServiceMessageSource} beans from the specified {@link BeanFactory}
+     * Reloads all {@link PropertySourcesServiceMessageSource} beans from the specified {@link BeanFactory}
      *
      * @param beanFactory          {@link BeanFactory}
      * @param changedPropertyNames {@link Set} of changed property names

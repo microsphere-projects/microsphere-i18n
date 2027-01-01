@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.i18n.util;
 
 import io.microsphere.i18n.ServiceMessageSource;
@@ -28,7 +44,7 @@ import static io.microsphere.util.StringUtils.substringBetween;
  *   assertEquals("Hello,World", MessageUtils.getLocalizedMessage("{hello}", Locale.ENGLISH, "World"));
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class MessageUtils {
@@ -51,11 +67,11 @@ public abstract class MessageUtils {
     public static final String SOURCE_SEPARATOR = DOT;
 
     /**
-     * Get I18n Message
+     * Gets the i18n message
      *
-     * @param messagePattern Message or Message Pattern
-     * @param args           the arguments of Message Pattern
-     * @return Internationalized Message returns the original message if it exists
+     * @param messagePattern the message or message pattern
+     * @param args           the arguments of the message pattern
+     * @return the internationalized message, or the original message if no message is found
      */
     public static String getLocalizedMessage(String messagePattern, Object... args) {
         ServiceMessageSource serviceMessageSource = serviceMessageSource();
@@ -64,7 +80,7 @@ public abstract class MessageUtils {
     }
 
     /**
-     * Get I18n Message
+     * Gets the i18n message
      * <pre>{@code
      * // Testing Simplified Chinese
      * // null
@@ -88,10 +104,10 @@ public abstract class MessageUtils {
      * assertEquals("Hello,World", MessageUtils.getLocalizedMessage("{hello}", Locale.ENGLISH, "World"));
      * }</pre>
      *
-     * @param messagePattern Message or Message Pattern
+     * @param messagePattern the message or message pattern
      * @param locale         {@link Locale}
-     * @param args           the arguments of Message Pattern
-     * @return Internationalized Message returns the original message if it exists
+     * @param args           the arguments of the message pattern
+     * @return the internationalized message, or the original message if no message is found
      */
     public static String getLocalizedMessage(String messagePattern, Locale locale, Object... args) {
         if (messagePattern == null) {
@@ -142,8 +158,7 @@ public abstract class MessageUtils {
      * @return the resolved message code, or {@code null} if the pattern doesn't match
      */
     public static String resolveMessageCode(String messagePattern) {
-        String messageCode = substringBetween(messagePattern, MESSAGE_PATTERN_PREFIX, MESSAGE_PATTERN_SUFFIX);
-        return messageCode;
+        return substringBetween(messagePattern, MESSAGE_PATTERN_PREFIX, MESSAGE_PATTERN_SUFFIX);
     }
 
     private MessageUtils() {

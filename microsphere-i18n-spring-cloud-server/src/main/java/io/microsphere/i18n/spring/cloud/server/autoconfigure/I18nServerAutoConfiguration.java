@@ -120,7 +120,7 @@ public class I18nServerAutoConfiguration {
     private ServiceMessageSource buildServiceMessageSource(String service) {
         PropertySourcesServiceMessageSource serviceMessageSource = new PropertySourcesServiceMessageSource(service);
         serviceMessageSource.setEnvironment(environment);
-        // FIXME Hardcode
+        // Use the JVM default locale as the default locale and support English additionally
         serviceMessageSource.setDefaultLocale(getDefault());
         serviceMessageSource.setSupportedLocales(ofList(getDefault(), ENGLISH));
         serviceMessageSource.init();
