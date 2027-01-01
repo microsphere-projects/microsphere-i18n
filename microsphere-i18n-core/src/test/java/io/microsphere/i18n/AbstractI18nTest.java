@@ -27,7 +27,7 @@ import static java.util.Locale.setDefault;
 /**
  * Abstract i18n Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class AbstractI18nTest {

@@ -38,7 +38,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * Enables the extension for Spring Internationalisation.
  * <p>
  * The feature could be disabled by the Spring property if
- * {@link I18nConstants#ENABLED_PROPERTY_NAME "microsphere.i18n.enabled"} is <code>false</code>
+ * {@link I18nConstants#ENABLED_PROPERTY_NAME "microsphere.i18n.enabled"} is {@code false}
  *
  * <h3>Example Usage</h3>
  * <pre>{@code
@@ -47,7 +47,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  *   public class I18nConfig { }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see I18nImportBeanDefinitionRegistrar
  * @see ServiceMessageSourceFactoryBean
  * @since 1.0.0
@@ -81,7 +81,7 @@ public @interface EnableI18n {
      * Whether to expose {@link I18nConstants#SERVICE_MESSAGE_SOURCE_BEAN_NAME the primary Spring Bean}
      * {@link ServiceMessageSource} as the {@link MessageSource}
      *
-     * @return <code>true</code> as default
+     * @return {@code true} as default
      * @see AbstractApplicationContext#MESSAGE_SOURCE_BEAN_NAME
      * @see MessageSourceAdapter
      * @see MessageSource

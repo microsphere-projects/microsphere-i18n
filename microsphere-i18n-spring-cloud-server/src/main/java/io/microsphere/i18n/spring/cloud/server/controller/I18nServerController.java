@@ -16,7 +16,6 @@
  */
 package io.microsphere.i18n.spring.cloud.server.controller;
 
-import io.microsphere.i18n.spring.PropertySourcesServiceMessageSource;
 import io.microsphere.i18n.spring.boot.actuate.I18nEndpoint;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,7 +34,7 @@ import java.util.Map;
  * }</pre>
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see PropertySourcesServiceMessageSource
+ * @see I18nEndpoint
  * @since 1.0.0
  */
 @RestController

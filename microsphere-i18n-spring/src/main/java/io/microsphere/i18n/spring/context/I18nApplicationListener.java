@@ -23,8 +23,6 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.event.ContextClosedEvent;
 import org.springframework.context.event.ContextRefreshedEvent;
 import org.springframework.context.event.EventListener;
-import org.springframework.context.event.SmartApplicationListener;
-import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
 
 import java.util.Map;
 
@@ -46,9 +44,7 @@ import static io.microsphere.i18n.util.I18nUtils.setServiceMessageSource;
  *   public class AppConfig { }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
- * @see SmartApplicationListener
- * @see AcceptHeaderLocaleResolver
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EnableI18n
  * @since 1.0.0
  */

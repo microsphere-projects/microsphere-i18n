@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.i18n.spring.validation.beanvalidation;
 
 import io.microsphere.i18n.spring.annotation.EnableI18n;
@@ -26,7 +42,7 @@ import static org.springframework.util.ClassUtils.isPresent;
  *   public class AppConfig { }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see LocalValidatorFactoryBean#setValidationMessageSource(MessageSource)
  * @see MessageSourceAdapter
  * @see EnableI18n
@@ -54,7 +70,7 @@ public class I18nLocalValidatorFactoryBeanPostProcessor extends GenericBeanPostP
         messageSourceAdapterProvider.ifAvailable(messageSourceAdapter -> {
             localValidatorFactoryBean.setValidationMessageSource(messageSourceAdapter);
             if (logger.isTraceEnabled()) {
-                logger.trace("LocalValidatorFactoryBean[name : '{}'] is associated with MessageSource : {}", beanName, messageSourceAdapter);
+                logger.trace("LocalValidatorFactoryBean[name: '{}'] is associated with MessageSource: {}", beanName, messageSourceAdapter);
             }
         });
     }

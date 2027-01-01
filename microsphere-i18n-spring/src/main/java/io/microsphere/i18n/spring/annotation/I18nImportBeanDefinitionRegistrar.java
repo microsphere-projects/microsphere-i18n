@@ -60,7 +60,7 @@ import static org.springframework.context.support.AbstractApplicationContext.MES
  *   public class AppConfig { }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EnableI18n
  * @see ImportBeanDefinitionRegistrar
  * @see ServiceMessageSourceFactoryBean
@@ -142,7 +142,7 @@ class I18nImportBeanDefinitionRegistrar extends AnnotatedBeanCapableImportBeanDe
         String propertyName = ENABLED_PROPERTY_NAME;
         boolean enabled = environment.getProperty(propertyName, boolean.class, DEFAULT_ENABLED);
         if (logger.isTraceEnabled()) {
-            logger.trace("Microsphere i18n is {}, caused by the Spring property[name : '{}', default value : '{}']",
+            logger.trace("Microsphere i18n is {}, caused by the Spring property[name: '{}', default value: '{}']",
                     enabled ? "enabled" : "disabled",
                     propertyName,
                     DEFAULT_ENABLED);
