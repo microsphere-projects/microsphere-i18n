@@ -32,7 +32,7 @@ import static org.springframework.context.i18n.LocaleContextHolder.getLocaleCont
  *   // returns the Locale from the current thread's LocaleContext, or null
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see LocaleContext
  * @see Locale
  * @since 1.0.0
@@ -42,7 +42,7 @@ public abstract class LocaleUtils {
     /**
      * Get the {@link Locale} from the thread-scoped {@link LocaleContext}
      *
-     * @return <code>null</code> if can't be found
+     * @return {@code null} if can't be found
      */
     @Nullable
     public static Locale getLocaleFromLocaleContext() {

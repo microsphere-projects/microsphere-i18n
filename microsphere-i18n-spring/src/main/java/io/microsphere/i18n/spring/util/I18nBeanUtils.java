@@ -52,7 +52,7 @@ import static org.springframework.context.support.AbstractApplicationContext.MES
 public abstract class I18nBeanUtils {
 
     /**
-     * Get the {@link MessageSource} bean from the specified {@link BeanFactory}.
+     * Gets the {@link MessageSource} bean from the specified {@link BeanFactory}.
      *
      * @param beanFactory the specified {@link BeanFactory}
      * @return the {@link MessageSource} bean, never {@code null}
@@ -66,10 +66,10 @@ public abstract class I18nBeanUtils {
     }
 
     /**
-     * Get the {@link MessageSourceAdapter} bean from the specified {@link BeanFactory}.
+     * Gets the {@link MessageSourceAdapter} bean from the specified {@link BeanFactory}.
      *
      * @param beanFactory the specified {@link BeanFactory}
-     * @return <code>null</code> if {@link EnableI18n#exposeMessageSource()} was <code>false</code>
+     * @return {@code null} if {@link EnableI18n#exposeMessageSource()} was {@code false}
      * @see EnableI18n#exposeMessageSource()
      * @see MessageSourceAdapter
      */
@@ -80,10 +80,10 @@ public abstract class I18nBeanUtils {
     }
 
     /**
-     * Get the {@link ServiceMessageSource} primary bean from the specified {@link BeanFactory}.
+     * Gets the primary {@link ServiceMessageSource} bean from the specified {@link BeanFactory}.
      *
      * @param beanFactory the specified {@link BeanFactory}
-     * @return <code>null</code> if bean was not found
+     * @return {@code null} if the bean was not found
      * @see EnableI18n
      * @see DelegatingServiceMessageSource
      * @see ServiceMessageSourceFactoryBean

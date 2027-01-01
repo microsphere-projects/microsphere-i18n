@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.i18n;
 
 import io.microsphere.annotation.Nonnull;
@@ -30,7 +46,7 @@ import static java.util.Collections.unmodifiableSet;
  *   // messages keyed by resource name, e.g. "META-INF/i18n/test/i18n_messages_zh_CN.properties"
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class AbstractResourceServiceMessageSource extends AbstractServiceMessageSource implements
@@ -117,12 +133,11 @@ public abstract class AbstractResourceServiceMessageSource extends AbstractServi
         }
         // Exchange the field
         this.localizedResourceMessages = localizedResourceMessages;
-        logger.trace("The initialization[Source '{}'] is completed, localizedResourceMessages : {}", source, localizedResourceMessages);
+        logger.trace("The initialization[Source '{}'] is completed, localizedResourceMessages: {}", source, localizedResourceMessages);
     }
 
     protected final void clearAllMessages() {
-        this.localizedResourceMessages.clear();
-        this.localizedResourceMessages = null;
+        this.localizedResourceMessages = emptyMap();
     }
 
     private void validateMessages(Map<String, String> messages, String resourceName) {
@@ -142,7 +157,7 @@ public abstract class AbstractResourceServiceMessageSource extends AbstractServi
 
     private void validateMessageCodePrefix(String code, String resourceName) {
         if (!code.startsWith(codePrefix)) {
-            throw new IllegalStateException(format("Source '{}' Message Resource[name : '{}'] code '{}' must start with '{}'",
+            throw new IllegalStateException(format("Source '{}' Message Resource[name: '{}'] code '{}' must start with '{}'",
                     source, resourceName, code, codePrefix));
         }
     }
@@ -205,8 +220,8 @@ public abstract class AbstractResourceServiceMessageSource extends AbstractServi
 
     private void initializeResource(String resource, Map<String, Map<String, String>> localizedResourceMessages) {
         Map<String, String> messages = loadMessages(resource);
-        logger.trace("The loaded resource[name : '{}' ,source : '{}'] messages : {}", resource, this.source, messages);
-        assertNotNull(messages, () -> format("The loaded resource[name : '{}' ,source : '{}'] messages must not be null", resource, this.source));
+        logger.trace("The loaded resource[name: '{}', source: '{}'] messages: {}", resource, this.source, messages);
+        assertNotNull(messages, () -> format("The loaded resource[name: '{}', source: '{}'] messages must not be null", resource, this.source));
         validateMessages(messages, resource);
         // Override the localized message if present
         localizedResourceMessages.put(resource, messages);
@@ -225,7 +240,7 @@ public abstract class AbstractResourceServiceMessageSource extends AbstractServi
      */
     protected void logMessage(String code, String resolvedCode, Locale locale, Locale resolvedLocale, Object[] args,
                               String messagePattern, String message) {
-        logger.trace("Source '{}' gets Message[code : '{}' , resolvedCode : '{}' , locale : '{}' , resolvedLocale : '{}', args : '{}' , pattern : '{}'] : '{}'",
+        logger.trace("Source '{}' gets Message[code: '{}', resolvedCode: '{}', locale: '{}', resolvedLocale: '{}', args: '{}', pattern: '{}']: '{}'",
                 source, code, resolvedCode, locale, resolvedLocale, arrayToString(args), messagePattern, message);
     }
 

@@ -40,7 +40,7 @@ import static org.springframework.beans.factory.support.AbstractBeanDefinition.I
  *   public class AppConfig { }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ServiceMessageSource
  * @see MergedBeanDefinitionPostProcessor
  * @see EnableI18n

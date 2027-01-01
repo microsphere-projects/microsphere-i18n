@@ -72,7 +72,7 @@ public class AcceptHeaderLocaleResolverBeanPostProcessor extends GenericBeanPost
         acceptHeaderLocaleResolver.setDefaultLocale(defaultLocale);
         acceptHeaderLocaleResolver.setSupportedLocales(ofList(supportedLocales));
         if (logger.isTraceEnabled()) {
-            logger.trace("AcceptHeaderLocaleResolver Bean associated with default Locale : '{}' , list of supported Locales : {}", defaultLocale, supportedLocales);
+            logger.trace("AcceptHeaderLocaleResolver Bean associated with default Locale: '{}', list of supported Locales: {}", defaultLocale, supportedLocales);
         }
     }
 

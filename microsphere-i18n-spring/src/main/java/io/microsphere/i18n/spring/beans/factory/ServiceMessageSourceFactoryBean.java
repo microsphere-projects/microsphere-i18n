@@ -1,3 +1,19 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package io.microsphere.i18n.spring.beans.factory;
 
 import io.microsphere.annotation.Nonnull;
@@ -57,7 +73,7 @@ import static org.springframework.util.StringUtils.parseLocale;
  *   }
  * }</pre>
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see EnableI18n
  * @since 1.0.0
  */
@@ -206,12 +222,12 @@ public final class ServiceMessageSourceFactoryBean extends CompositeServiceMessa
         if (!hasText(localeValue)) {
             locale = getDefaultLocale();
             if (logger.isTraceEnabled()) {
-                logger.trace("Default Locale configuration property [name : '{}'] not found, using default value: '{}'", propertyName, locale);
+                logger.trace("Default Locale configuration property [name: '{}'] not found, using default value: '{}'", propertyName, locale);
             }
         } else {
             locale = parseLocale(localeValue);
             if (logger.isTraceEnabled()) {
-                logger.trace("Default Locale : '{}' parsed by configuration properties [name : '{}']", locale, propertyName);
+                logger.trace("Default Locale: '{}' parsed by configuration properties [name: '{}']", locale, propertyName);
             }
         }
         return locale;
@@ -224,14 +240,14 @@ public final class ServiceMessageSourceFactoryBean extends CompositeServiceMessa
         if (locales.isEmpty()) {
             supportedLocales = getSupportedLocales();
             if (logger.isTraceEnabled()) {
-                logger.trace("Supported Locale set configuration property [name : '{}'] not found, using default value: {}", propertyName, supportedLocales);
+                logger.trace("Supported Locale set configuration property [name: '{}'] not found, using default value: {}", propertyName, supportedLocales);
             }
         } else {
             supportedLocales = locales.stream()
                     .map(locale -> parseLocale(locale))
                     .collect(toSet());
             if (logger.isTraceEnabled()) {
-                logger.trace("The set of supported Locales parsed by configuration property [name : '{}']: {}", propertyName, supportedLocales);
+                logger.trace("The set of supported Locales parsed by configuration property [name: '{}']: {}", propertyName, supportedLocales);
             }
         }
         return unmodifiableSet(supportedLocales);
@@ -241,7 +257,7 @@ public final class ServiceMessageSourceFactoryBean extends CompositeServiceMessa
     public void onApplicationEvent(ResourceServiceMessageSourceChangedEvent event) {
         Iterable<String> changedResources = event.getChangedResources();
         if (logger.isTraceEnabled()) {
-            logger.trace("Receive event change resource: {}", changedResources);
+            logger.trace("Received the resource changed event: {}", changedResources);
         }
         super.reload(changedResources);
     }
